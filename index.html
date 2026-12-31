@@ -661,6 +661,9 @@ window.PACK_TIPS = [
   ["Рюкзак не тяжелее 10% твоего веса", "Это частый ориентир: при весе 60 кг выходит около 6 кг. Взвесь рюкзак дома уже с водой: литр добавит килограмм.", "Keep your pack under 10% of your weight", "A common rule of thumb: about 6 kg if you weigh 60 kg. Weigh the pack at home with water in it: a litre adds a kilo."],
   ["Возьми поясную сумку", "Паспорт, креденсиал, деньги, карта и телефон всегда при тебе: в душе, в баре и ночью, когда рюкзак стоит в стороне.", "Take a waist bag", "Passport, credencial, money, card and phone stay with you: at the shower, in a bar and at night, when your pack is out of reach."],
   ["Разноси обувь заранее", "Пройди в ней хотя бы несколько длинных прогулок. Новая обувь в первый день почти всегда означает мозоли.", "Break in your shoes", "Do at least a few long walks in them. New shoes on day one usually mean blisters."],
+  ["Мажь ноги жирным кремом утром и вечером", "Так кожа меньше трётся, и мозолей обычно меньше. Утром намажь пальцы, пятки и стопы, дай крему впитаться и надень сухие носки. Вечером повтори после душа.", "Use a rich cream on your feet morning and evening", "Skin rubs less, so you usually get fewer blisters. In the morning cover your toes, heels and soles, let it sink in and put on dry socks. Repeat after your evening shower."],
+  ["Купи пластыри от мозолей заранее", "Держи их в кармане, а не на дне рюкзака. Клей на чистую сухую кожу: на жирном креме пластырь не удержится.", "Buy blister plasters before you go", "Keep them in a pocket, not at the bottom of your pack. Stick them on clean, dry skin: they won't hold over cream."],
+  ["Возьми мягкие стельки", "Они смягчают шаг на асфальте и камнях. Походи с ними до поездки, чтобы проверить, что обувь не стала тесной.", "Take soft insoles", "They cushion your step on tarmac and stones. Walk in them before the trip to check your shoes haven't become tight."],
   ["Сделай пробный выход", "Пройди 15–20 км с собранным рюкзаком. Сразу станет понятно, что трёт и что лишнее.", "Do a test walk", "Walk 15–20 km with your packed bag. You will quickly see what rubs and what is extra."],
   ["Одежды нужно на три дня", "Один комплект на тебе, второй сохнет, третий про запас. Стирать придётся почти каждый вечер.", "Clothes for three days are enough", "One set on you, one drying, one spare. You will wash almost every evening."],
   ["Береги ноги с первого часа", "Почувствуешь, что трёт, остановись сразу и заклей место. Через пару километров будет поздно.", "Look after your feet from the first hour", "If something rubs, stop at once and tape it. A few kilometres later is too late."],
@@ -686,7 +689,8 @@ window.PACK = [
   { id: "feet", ru: "Обувь", en: "Footwear", items: [
     ["shoes", "Разношенные кроссовки или ботинки", "Worn-in shoes or boots", "Новую пару в путь не бери", "Don't start in a new pair", 1],
     ["sand", "Сандалии или тапочки", "Sandals or flip-flops", "Для душа и вечера: ногам нужно отдохнуть", "For the shower and evenings: feet need a rest", 1],
-    ["socks", "Носки для ходьбы, 3 пары", "Walking socks, 3 pairs", "Шерсть или синтетика, хлопок быстрее натирает", "Wool or synthetic, cotton rubs sooner", 1]] },
+    ["socks", "Носки для ходьбы, 3 пары", "Walking socks, 3 pairs", "Шерсть или синтетика, хлопок быстрее натирает", "Wool or synthetic, cotton rubs sooner", 1],
+    ["insole", "Мягкие стельки", "Soft insoles", "Примерь с обувью и носками заранее: в ней не должно стать тесно", "Try them with your shoes and socks first: it should not get tight", 1]] },
   { id: "wear", ru: "Одежда", en: "Clothes", items: [
     ["tee", "Быстросохнущие футболки, 2–3", "Quick-dry T-shirts, 2–3", "", "", 1],
     ["pants", "Штаны и шорты, по одной паре", "One pair of trousers, one of shorts", "", "", 1],
@@ -708,7 +712,7 @@ window.PACK = [
     ["blist", "Пластыри от мозолей", "Blister plasters", "Клей сразу, как почувствуешь натёртое место", "Use one as soon as you feel rubbing", 1],
     ["own", "Свои лекарства с запасом", "Your own medicine, with a reserve", "Рецепт или назначение врача возьми с собой, неси их не в багаже", "Bring the prescription, and carry them with you", 1],
     ["anti", "Антисептик, пластырь и бинт", "Antiseptic, plasters and a bandage", "", "", 1],
-    ["cream", "Крем или вазелин от натирания", "Anti-chafing cream or petroleum jelly", "", ""],
+    ["cream", "Жирный крем для ног или вазелин", "Rich foot cream or petroleum jelly", "Мажь стопы утром и вечером, чтобы меньше натирало", "Rub it into your feet morning and evening to reduce rubbing", 1],
     ["pain", "Обезболивающее, которое тебе подходит", "A painkiller you know suits you", "Остальное легко купить в аптеке по дороге", "Pharmacies along the way have the rest"]] },
   { id: "tech", ru: "Техника", en: "Electronics", items: [
     ["phone", "Телефон и зарядка", "Phone and charger", "", "", 1],
@@ -1475,7 +1479,7 @@ window.ROUTE_INFO = {
   const packCard = () => (mode() === "walk" ? "" : packBtn());
   function packView() {
     const tips = S.packTab === "tips", L = S.lang === "ru" ? 0 : 2;
-    return top() + "<h1>" + esc(t("packT")) + '</h1><p class="muted">' + esc(packCount()) + '</p><div class="row"><button type="button" class="chip' + (tips ? "" : " on") + '" aria-pressed="' + !tips + '" data-packtab="list">' + esc(t("packList")) + '</button><button type="button" class="chip' + (tips ? " on" : "") + '" aria-pressed="' + tips + '" data-packtab="tips">' + esc(t("packTips")) + "</button></div>" +
+    return top() + "<h1>" + esc(t("packT")) + '</h1><p class="muted" id="pack-n">' + esc(packCount()) + '</p><div class="row"><button type="button" class="chip' + (tips ? "" : " on") + '" aria-pressed="' + !tips + '" data-packtab="list">' + esc(t("packList")) + '</button><button type="button" class="chip' + (tips ? " on" : "") + '" aria-pressed="' + tips + '" data-packtab="tips">' + esc(t("packTips")) + "</button></div>" +
       '<div class="card">' + (tips ? window.PACK_TIPS.map((x) => '<div class="ptip"><b>' + esc(x[L]) + '</b><p class="small muted">' + esc(x[L + 1]) + "</p></div>").join("") : packHtml()) + "</div>";
   }
   // ---------- креденсиал ----------
@@ -2037,7 +2041,7 @@ window.ROUTE_INFO = {
     if (el.id === "log-s" || el.id === "log-e") { const v = toMin(el.value); if (v != null) { logOf(viewDay(), true)[el.id.slice(4)] = v; savePlan(); } keep(); return; }
     if (el.id === "t-speed") { S.speed = +el.value; store.set("speed", S.speed); keep(); return; }
     if (el.dataset.sleep) { const old = snap(); moveStop(daysOf(P).find((x) => x.a === +el.dataset.sleep), +el.value); savePlan(); keep(); toast(t("saved"), () => { S.plan = old; }); return; }
-    if (el.dataset.pack) { const d = { ...(S.pack.done || {}) }; if (el.checked) d[el.dataset.pack] = 1; else delete d[el.dataset.pack]; packSave({ done: d }); el.closest(".app").classList.toggle("done", el.checked); const c = document.querySelector('[data-sec="pack"] summary small'); if (c) c.textContent = packCount(); return; }
+    if (el.dataset.pack) { const d = { ...(S.pack.done || {}) }; if (el.checked) d[el.dataset.pack] = 1; else delete d[el.dataset.pack]; packSave({ done: d }); el.closest(".app").classList.toggle("done", el.checked); const c = $("#pack-n"); if (c) c.textContent = packCount(); return; }
     if (el.dataset.rem) { S.rem = S.rem.map((r) => (String(r.id) === el.dataset.rem ? { ...r, done: el.checked } : r)); store.set("rem", S.rem); keep(); return; }
     if (el.id === "m-cash") { S.cash = Math.max(0, parseFloat(el.value.replace(",", ".")) || 0); store.set("cash", S.cash); keep(); return; }
     if (el.id === "comp-file") { if (el.files[0]) saveComp(el.files[0]); return; }
