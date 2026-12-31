@@ -134,10 +134,18 @@ select, input[type=date], input[type=time], input[type=text], input[type=tel], i
 
 /* trail list */
 .trail { display: flex; flex-direction: column; position: relative; }
-.dayhead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 14px 4px 6px; font-weight: 700; }
+.dayhead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 12px 14px; margin: 14px 0 6px; font-weight: 700; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+.trail .dayhead { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 6; box-shadow: 0 6px 14px -10px rgba(0, 0, 0, 0.45); }
+.sticky:has(+ p + .trail) { position: static; }
+.nb { display: block; white-space: nowrap; }
+.dayhead small { display: block; font: 500 0.8rem var(--f-body); color: var(--muted); margin-top: 2px; }
+.dayhead > div:first-child { min-width: 0; }
+.dayhead .km { text-align: right; white-space: nowrap; flex: none; font-size: 1.15rem; }
+.paceline { display: flex; align-items: center; gap: 8px; color: var(--warn); font-size: 0.78rem; font-weight: 600; padding: 6px 4px; }
+.paceline::before, .paceline::after { content: ""; flex: 1; border-top: 1px dashed currentColor; opacity: 0.5; }
 .dayhead .km { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
 .dayhead.over .km { color: var(--warn); }
-.pt { display: grid; grid-template-columns: 64px 18px 1fr auto; gap: 10px; align-items: center; padding: 6px 4px; background: none; border: 0; color: var(--ink); text-align: left; font: inherit; cursor: pointer; width: 100%; border-radius: 10px; }
+.pt { display: grid; grid-template-columns: 70px 18px 1fr auto; gap: 10px; align-items: center; padding: 6px 4px; background: none; border: 0; color: var(--ink); text-align: left; font: inherit; cursor: pointer; width: 100%; border-radius: 10px; }
 .pt:hover { background: var(--card); }
 .pt .seg { font: 500 0.78rem var(--f-mono); color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
 .pt .dot { width: 18px; align-self: stretch; position: relative; }
@@ -159,6 +167,10 @@ select, input[type=date], input[type=time], input[type=text], input[type=tel], i
 .mojon::before { content: ""; display: block; width: 100%; height: 5px; background: var(--blue); }
 .mojon span { padding: 2px 4px 3px; }
 .pt.stop .mojon, .pt.end .mojon { background: var(--arrow); color: var(--arrow-ink); }
+.pt .mojon { min-width: 68px; font-size: 0.82rem; white-space: nowrap; }
+.pt.far .mojon span { color: var(--warn); }
+.pt.far.stop .mojon span, .pt.far.end .mojon span { color: inherit; }
+.pt .name .sleep { color: var(--ink); font-weight: 700; }
 
 /* plan */
 .day { display: flex; flex-direction: column; gap: 10px; }
@@ -509,7 +521,7 @@ window.FOOD_KINDS = [["Меню дня", "Set lunch", "prato do dia", "menú del
 window.NEED_KINDS = [["Аптека", "Pharmacy", "farmácia", "farmacia"], ["Продукты", "Groceries", "supermercado", "supermercado"], ["Банкомат", "ATM", "multibanco", "cajero automático"], ["Спорттовары", "Sports shop", "loja de desporto", "tienda de deportes"], ["Прачечная", "Laundry", "lavandaria self-service", "lavandería autoservicio"]];
 window.PHRASES = [["Есть свободные места?", "Any free beds?", "¿Quedan camas libres?", "Há camas livres?"], ["Поставьте штамп, пожалуйста", "A stamp, please", "¿Me pone un sello, por favor?", "Pode carimbar a credencial?"], ["Есть меню дня?", "Is there a set menu?", "¿Hay menú del día?", "Tem prato do dia?"], ["Счёт, пожалуйста", "The bill, please", "La cuenta, por favor", "A conta, por favor"], ["Можно картой?", "Can I pay by card?", "¿Puedo pagar con tarjeta?", "Posso pagar com cartão?"], ["Где аптека?", "Where is the pharmacy?", "¿Dónde está la farmacia?", "Onde fica a farmácia?"], ["У меня мозоль", "I have a blister", "Tengo una ampolla", "Tenho uma bolha"]];
 Object.assign(window.I18N.ru, {
-  sleepIn: "Ночую в городе", noAlb: "без альберге", sleepNote: "Меняется только эта ночёвка, остальные дни остаются как есть.", merge: "Объединить со следующим днём", halve: "Разделить день", clearNights: "Начать с чистого листа", cleared: "Ночёвки убраны, расставь свои", tapHint: "Своя разбивка: нажми на город, чтобы ночевать там, ещё раз, чтобы убрать. Приложение её не перестроит, пока не нажмёшь «Разложить по дням».",
+  sleepIn: "Ночую в городе", noAlb: "без альберге", sleepNote: "Меняется только эта ночёвка, остальные дни остаются как есть.", merge: "Объединить со следующим днём", halve: "Разделить день", clearNights: "Начать с чистого листа", cleared: "Ночёвки убраны, расставь свои", tapHint: "Число слева показывает, сколько ты пройдёшь за этот день, если заночуешь в этом городе. Нажми на город, чтобы ночевать там, ещё раз, чтобы убрать.", paceLine: "дальше больше {km} км за день", sleepDay: "Ночёвка · день {n}: {km} км", leftKm: "до Сантьяго {km} км", restLeft: "ещё не разложено", restHint: "Из {from}: выбери, где ночевать",
   aboutTown: "Ночлег, еда и что посмотреть", bedsTitle: "Где переночевать", bedsNone: "Готового списка для этого города нет, поищи на карте.", bedsNote: "Названия и контакты из OpenStreetMap, © участники OpenStreetMap. Могли устареть: позвони заранее. В публичных альберге брони обычно нет.", pick: "Выбрать", picked: "Ночлег записан", bedsMap: "Искать на карте", pub: "публичный", more: "Ещё {n}",
   eatTitle: "Где поесть", eatHours: { PT: "В Португалии обедают примерно с 12 до 15, ужинают с 19.", ES: "В Испании обедают с 13:30 до 16, ужинают после 20:30. Днём кухня часто закрыта.", FR: "Во Франции обедают с 12 до 14, ужинают с 19." }, eatOpen: "Кнопки откроют места рядом на карте. Включи там «Открыто сейчас».", tryIt: "Попробуй", need: "Что ещё нужно", seeTitle: "Что посмотреть", w2: "★ стоит заглянуть", w1: "взгляни по пути", hist: "История", hereNow: "Я здесь, отметить", unmark: "Убрать отметку", markHint: "Нажми на кружок, когда дойдёшь: время дальше пересчитается. Нажми на название, чтобы узнать про еду, ночлег и что посмотреть.",
   remTitle: "Важно не забыть", remToday: "Сегодня", remTomorrow: "Завтра", remEmpty: "На сегодня и завтра ничего особенного.", remAdd: "Своё напоминание", remWhen: "Когда, если важно", myRem: "Мои напоминания", overdue: "просрочено",
@@ -517,7 +529,7 @@ Object.assign(window.I18N.ru, {
   phrases: "Полезные фразы", newCat: "Новая категория", addCat: "Добавить", myCats: "Мои категории", catExists: "Такая категория уже есть", byCat: "По категориям", enOnly: ""
 });
 Object.assign(window.I18N.en, {
-  sleepIn: "I'm sleeping in", noAlb: "no albergue", sleepNote: "Only this night changes, the other days stay as they are.", merge: "Merge with the next day", halve: "Split this day", clearNights: "Start from scratch", cleared: "Nights cleared, set your own", tapHint: "Your own split: tap a town to sleep there, tap again to remove it. The app won't rebuild it until you press “Split into days”.",
+  sleepIn: "I'm sleeping in", noAlb: "no albergue", sleepNote: "Only this night changes, the other days stay as they are.", merge: "Merge with the next day", halve: "Split this day", clearNights: "Start from scratch", cleared: "Nights cleared, set your own", tapHint: "The number on the left is how far you walk that day if you sleep in this town. Tap a town to sleep there, tap again to remove it.", paceLine: "beyond {km} km a day", sleepDay: "Night · day {n}: {km} km", leftKm: "{km} km to Santiago", restLeft: "not split yet", restHint: "From {from}: pick where to sleep",
   aboutTown: "Beds, food and sights", bedsTitle: "Places to sleep", bedsNone: "No ready list for this town, search the map.", bedsNote: "Names and contacts from OpenStreetMap, © OpenStreetMap contributors. They may be out of date: call ahead. Public albergues usually take no bookings.", pick: "Choose", picked: "Place to sleep saved", bedsMap: "Search the map", pub: "public", more: "{n} more",
   eatTitle: "Where to eat", eatHours: { PT: "In Portugal lunch is about 12 to 3, dinner from 7.", ES: "In Spain lunch is 1:30 to 4, dinner after 8:30. Kitchens often close in between.", FR: "In France lunch is 12 to 2, dinner from 7." }, eatOpen: "The buttons open places nearby on the map. Turn on “Open now” there.", tryIt: "Try", need: "What else you need", seeTitle: "What to see", w2: "★ worth a stop", w1: "have a look", hist: "History", hereNow: "I'm here, mark it", unmark: "Remove the mark", markHint: "Tap the circle when you get there: the times ahead update. Tap the name for food, beds and sights.",
   remTitle: "Don't forget", remToday: "Today", remTomorrow: "Tomorrow", remEmpty: "Nothing special today or tomorrow.", remAdd: "Your own reminder", remWhen: "When, if it matters", myRem: "My reminders", overdue: "overdue",
@@ -1028,19 +1040,20 @@ window.ROUTE_INFO = {
       '<div class="row"><button type="button" class="btn sm yellow" data-act="split">' + esc(t("autoSplit")) + '</button><button type="button" class="btn sm" data-act="clearnights">' + esc(t("clearNights")) + '</button><button type="button" class="btn sm" data-go="plan">' + esc(t("planTitle")) + '</button><button type="button" class="linkbtn" data-go="home">' + esc(t("otherRoute")) + "</button></div></div>" +
       '<p class="small muted">' + esc(t("tapHint")) + "</p>";
     html += '<div class="trail">';
-    let dayN = 0;
-    const dayHead = (k) => { const d = days[k]; if (!d) return ""; const over = d.km > P.pace * 1.25;
-      return '<div class="dayhead' + (over ? " over" : "") + '"><span>' + esc(t("day")) + " " + d.n + (d.date ? ' <span class="muted small">' + esc(fmtDate(d.date)) + "</span>" : "") + '</span><span class="km">' + fmtKm(d.km) + " " + t("km") + (over ? " · " + t("over") : "") + "</span></div>"; };
+    let dayN = 0, base = P.start, cut = false;
+    const dayHead = (k) => { const d = days[k]; if (!d) return ""; const over = d.km > P.pace * 1.25, rest = over && k === days.length - 1;
+      return '<div class="dayhead' + (over ? " over" : "") + '"><div><b>' + esc(t("day")) + " " + d.n + (d.date ? ' <span class="muted small">' + esc(fmtDate(d.date)) + "</span>" : "") + "</b><small>" + esc(rest ? t("restHint", { from: short(d.from) }) : short(d.from) + " → " + short(d.to)) + '</small></div><div class="km">' + fmtKm(d.km) + " " + t("km") + "<small>" + esc(rest ? t("restLeft") : t("hours", { h: hoursFor(d.km) }) + (over ? " · " + t("over") : "")) + "</small></div></div>"; };
     html += dayHead(0);
     for (let i = P.start; i <= end; i++) {
-      const x = p[i], isStop = stopSet.has(i) && i !== end, cls = i === P.start ? "start" : i === end ? "end" : isStop ? "stop" : "";
-      const seg = i > P.start ? "+" + fmtKm(x.km - p[i - 1].km) : "";
-      const note = tr(x.note);
-      html += '<button type="button" class="pt ' + cls + '" data-pt="' + i + '"' + (i === P.start || i === end ? " disabled" : "") + ">" +
-        '<span class="seg">' + '<span class="mojon"><span>' + fmtKm(p[end].km - x.km) + "</span></span>" + "</span>" +
-        '<span class="dot"><i></i></span><span class="name"><b>' + esc(nm(x)) + "</b><small>" + (seg ? seg + " " + t("km") : esc(t("fromStart"))) + (x.climb ? " · ▲ " + esc(t("climb")) : "") + "</small>" +
+      const x = p[i], isStop = stopSet.has(i) && i !== end && i !== P.start, cls = i === P.start ? "start" : i === end ? "end" : isStop ? "stop" : "", dk = x.km - p[base].km;
+      const note = tr(x.note), far = i > P.start && dk > P.pace;
+      if (far && !cut && i > base + 1) html += '<div class="paceline"><span>' + esc(t("paceLine", { km: P.pace })) + "</span></div>";
+      cut = far;
+      html += '<button type="button" class="pt ' + cls + (far ? " far" : "") + '" data-pt="' + i + '"' + (i === P.start || i === end ? " disabled" : ' aria-pressed="' + isStop + '"') + ">" +
+        '<span class="seg">' + (i === P.start ? "" : '<span class="mojon"><span>' + fmtKm(dk) + " " + t("km") + "</span></span>") + "</span>" +
+        '<span class="dot"><i></i></span><span class="name"><b>' + esc(nm(x)) + "</b>" + (isStop || i === end ? '<small class="sleep">' + esc(t("sleepDay", { n: dayN + 1, km: fmtKm(dk) })) + "</small>" : "") + "<small>" + (i === P.start ? esc(t("fromStart")) : esc(t("hours", { h: hoursFor(dk) }))) + (i === end ? "" : '<span class="nb">' + esc(t("leftKm", { km: fmtKm0(p[end].km - x.km) })) + "</span>") + (x.climb ? " · ▲ " + esc(t("climb")) : "") + "</small>" +
         (note ? '<small class="note">' + esc(note) + "</small>" : "") + "</span>" + svc(x) + "</button>";
-      if (isStop) { dayN++; html += dayHead(dayN); }
+      if (isStop) { dayN++; base = i; cut = false; html += dayHead(dayN); }
     }
     html += "</div>";
     return html;
@@ -1540,7 +1553,7 @@ window.ROUTE_INFO = {
     if (ds.build) { const [r, s] = ds.build.split(":"); newPlan(r, +s, S.quiz.ans.pace); go("builder"); return; }
     if (ds.own) { const s = startsOf(ds.own)[0] || 0; newPlan(ds.own, s, S.quiz.ans.pace); go("builder"); const el = $("#b-start"); if (el) el.focus(); return; }
     if (ds.pick) { const s = startsOf(ds.pick)[0] || 0; newPlan(ds.pick, s); go("builder"); return; }
-    if (ds.pt) { const i = +ds.pt, P = S.plan; P.stops = P.stops.includes(i) ? P.stops.filter((x) => x !== i) : P.stops.concat([i]).sort((a, b) => a - b); P.manual = true; savePlan(); const y = window.scrollY; render(); window.scrollTo(0, y); return; }
+    if (ds.pt) { const i = +ds.pt, P = S.plan; P.stops = P.stops.includes(i) ? P.stops.filter((x) => x !== i) : P.stops.concat([i]).sort((a, b) => a - b); P.manual = true; savePlan(); const q = '[data-pt="' + i + '"]', y = $(q).getBoundingClientRect().top; render(); window.scrollBy(0, $(q).getBoundingClientRect().top - y); return; }
     if (ds.act === "split") { const old = snap(); toast(t("splitDone"), () => { S.plan = old; }); S.plan.stops = autoSplit(S.plan.route, S.plan.start, S.plan.pace); S.plan.manual = false; savePlan(); render(); return; }
     if (ds.act === "copylink") {
       copyText(familyLink(), t("copyFail"));
