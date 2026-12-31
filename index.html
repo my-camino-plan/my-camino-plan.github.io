@@ -163,6 +163,10 @@ article.day { scroll-margin-top: 12px; }
 .dots { display: flex; justify-content: center; gap: 6px; } .dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); } .dots i.on { background: var(--blue); }
 .spot > .bm { flex: 1 1 100%; } .bm summary { min-height: 32px; display: flex; align-items: center; font-size: 0.9rem; } .bm[open] > * + * { margin-top: 8px; }
 .pk { flex-wrap: nowrap; align-items: flex-start; } .pk label { min-width: 0; } .pk small { display: block; } .pk .btn { flex: none; }
+details.card.book > summary { position: relative; padding-right: 30px; min-height: 28px; }
+details.card.book > summary::after { content: ""; position: absolute; right: 6px; top: 6px; width: 9px; height: 9px; border: solid var(--blue); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+details.card.book[open] > summary::after { top: 10px; transform: rotate(225deg); }
+.packtop summary small { display: block; }
 .paceline { display: flex; align-items: center; gap: 8px; color: var(--warn); font-size: 0.78rem; font-weight: 600; padding: 6px 4px; }
 .paceline::before, .paceline::after { content: ""; flex: 1; border-top: 1px dashed currentColor; opacity: 0.5; }
 .dayhead .km { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
@@ -1226,7 +1230,7 @@ window.ROUTE_INFO = {
 
   function builder() {
     const P = S.plan;
-    if (!P || !pts(P.route).length) return top() + emptyPlan();
+    if (!P || !pts(P.route).length) return top() + packCard() + emptyPlan();
     const p = pts(P.route), end = p.length - 1, stopSet = new Set(P.stops);
     const days = daysOf(P);
     const routeSel = '<label>' + esc(t("route")) + '<select id="b-route">' + window.ROUTES.filter((r) => pts(r.id).length).map((r) => '<option value="' + r.id + '"' + (r.id === P.route ? " selected" : "") + ">" + esc(routeName(r.id)) + "</option>").join("") + "</select></label>";
@@ -1235,7 +1239,7 @@ window.ROUTE_INFO = {
     const paceSel = '<label>' + esc(t("pace")) + '<select id="b-pace">' + [12, 14, 16, 18, 20, 22, 25, 28, 32].concat(P.pace).filter((v, i, a) => a.indexOf(v) === i).sort((a, b) => a - b).map((v) => '<option value="' + v + '"' + (v === P.pace ? " selected" : "") + ">" + v + " " + t("km") + "</option>").join("") + "</select></label>";
     const dateIn = '<label>' + esc(t("startDate")) + '<input type="date" id="b-date" value="' + esc(P.date || "") + '"></label>';
     const totalKm = p[end].km - p[P.start].km;
-    let html = top() + '<div class="sticky"><div class="controls">' + routeSel + startSel + paceSel + dateIn + "</div>" +
+    let html = top() + packCard() + '<div class="sticky"><div class="controls">' + routeSel + startSel + paceSel + dateIn + "</div>" +
       '<div class="summary"><span><b>' + fmtKm0(totalKm) + "</b> " + t("km") + "</span><span>·</span><span><b>" + days.length + "</b> " + dw(days.length) + "</span><span>·</span><span>≈ <b>" + fmtKm0(totalKm / Math.max(1, days.length)) + "</b> " + t("perDay") + "</span></div>" +
       '<div class="row"><button type="button" class="btn sm yellow" data-act="split">' + esc(t("autoSplit")) + '</button><button type="button" class="btn sm" data-act="clearnights">' + esc(t("clearNights")) + '</button><button type="button" class="btn sm" data-go="plan">' + esc(t("planTitle")) + '</button><button type="button" class="linkbtn" data-go="home">' + esc(t("otherRoute")) + "</button></div></div>" +
       '<p class="small muted">' + esc(t("tapHint")) + "</p>";
@@ -1295,7 +1299,7 @@ window.ROUTE_INFO = {
 
   function planView() {
     const P = S.plan;
-    if (!P || !pts(P.route).length) return top() + emptyPlan();
+    if (!P || !pts(P.route).length) return top() + packCard() + emptyPlan();
     const days = daysOf(P), today = todayIso();
     const cards = days.map((d) => {
       const st = d.stay, isToday = d.date === today;
@@ -1305,8 +1309,8 @@ window.ROUTE_INFO = {
         '<div class="row"><a class="btn sm" target="_blank" rel="noopener" href="' + gWalk(d) + '">' + esc(t("walk")) + "</a></div>" + stayBox(d) + tipHtml(d) + stayForm(d) + doShort(d) + viaDo(d) + '<button type="button" class="btn sm" data-town="' + d.b + '">' + esc(t("aboutTown")) + "</button>" + '<details class="book"><summary>' + esc(t("changeDay")) + "</summary>" + splitTools(d, days[d.n]) + "</details></article>" +
         ((P.rest || {})[d.b] ? '<div class="card row between"><b>' + esc(t("restDay")) + ": " + esc(short(d.to)) + '</b><button type="button" class="linkbtn" data-rest="' + d.b + '">' + esc(t("restDel")) + "</button></div>" : "");
     }).join("");
-    return top() + '<div class="row between"><h1>' + esc(t("planTitle")) + '</h1><button type="button" class="btn sm" data-go="builder">' + esc(t("tabRoute")) + "</button></div>" +
-      '<p class="muted">' + esc(routeName(P.route)) + " · " + esc(nm(pts(P.route)[P.start])) + " → " + esc(nm(pts(P.route)[pts(P.route).length - 1])) + "</p>" + cancelAlerts() + '<p><span class="badge">' + esc(t("booked", { n: days.filter((d) => d.stay.h || d.stay.a).length, t: days.length })) + "</span></p>" + '<p class="small muted">' + esc(t("tapTown")) + "</p>" + bedsPlan(days) + (mode() === "walk" ? "" : packCard()) + remAll() + cards + backupCard() +
+    return top() + packCard() + '<div class="row between"><h1>' + esc(t("planTitle")) + '</h1><button type="button" class="btn sm" data-go="builder">' + esc(t("tabRoute")) + "</button></div>" +
+      '<p class="muted">' + esc(routeName(P.route)) + " · " + esc(nm(pts(P.route)[P.start])) + " → " + esc(nm(pts(P.route)[pts(P.route).length - 1])) + "</p>" + cancelAlerts() + '<p><span class="badge">' + esc(t("booked", { n: days.filter((d) => d.stay.h || d.stay.a).length, t: days.length })) + "</span></p>" + '<p class="small muted">' + esc(t("tapTown")) + "</p>" + bedsPlan(days) + remAll() + cards + backupCard() +
       '<p class="small muted">' + esc(t("emergency")) + "</p>";
   }
 
@@ -1353,7 +1357,8 @@ window.ROUTE_INFO = {
       '<form id="pack-form" class="row"><label class="field" style="flex:1 1 180px">' + esc(t("packAdd")) + '<input type="text" id="pack-x" maxlength="80" autocomplete="off"></label><button type="submit" class="btn primary">' + esc(t("packAddB")) + "</button></form>" +
       ((S.pack.hide || []).length ? '<button type="button" class="linkbtn" data-act="packall">' + esc(t("packBack", { n: S.pack.hide.length })) + "</button>" : "") + "<h3>" + esc(t("packNo")) + '</h3><p class="small">' + esc(t("packNoText")) + "</p>";
   }
-  const packCard = () => '<div class="card row between"><div><b>' + esc(t("packT")) + '</b><small class="muted" style="display:block">' + esc(packCount()) + '</small></div><button type="button" class="btn sm" data-info="pack">' + esc(t("packOpen")) + "</button></div>";
+  const packCard = () => (mode() === "walk" ? "" : '<details class="card book info packtop" data-sec="pack"' + (S.info === "pack" ? " open" : "") + "><summary><span>" + esc(t("packT")) + '<small class="muted">' + esc(packCount()) + '</small></span></summary><div class="stack in">' + packHtml() + "</div></details>");
+  document.addEventListener("toggle", (e) => { const d = e.target.dataset; if (d && d.sec === "pack") S.info = e.target.open ? "pack" : S.info === "pack" ? null : S.info; }, true);
   function appsView() {
     const L = S.lang, sec = (id, a, b, body) => '<details class="card book info" data-sec="' + id + '"' + (S.info === id ? " open" : "") + "><summary>" + esc(a) + '<small class="muted">' + esc(b) + '</small></summary><div class="stack in">' + body + "</div></details>";
     const ul = (a, f) => '<ul class="why">' + a.map((x) => "<li>" + (f || esc)(x) + "</li>").join("") + "</ul>", G = {};
@@ -1908,12 +1913,12 @@ window.ROUTE_INFO = {
       ["Нажми на город", "Откроется всё о нём: чем заняться, где поесть, где ночевать, аптека и банкомат. В разбивке по дням для этого есть кнопка «О городе».", '<div class="demo"><span><b class="tl">Мондоньедо</b> <span class="st">★</span><small>звёздочка: здесь стоит задержаться</small></span></div>', "Работает в плане, в дне и в разбивке"],
       ["Реши, где бронировать", "У каждой ночи есть подсказка: можно ли прийти без брони или лучше решить заранее. Ночлег можно записать прямо в план.", '<div class="demo"><span class="badge g">Можно без брони</span><span class="badge y">Приходи к открытию</span><span class="badge w">Забронируй заранее</span></div>', "Вкладка «План»"],
       ["Когда выйдешь в путь", "Включи наверху «В пути». Отмечай города кружком, и время дальше пересчитается. Там же погода, еда рядом, траты и «Важно не забыть».", '<div class="demo row1"><span class="okdot"></span><span><b>Лоуренса</b><small>отмечено, идём дальше</small></span></div>', "Вкладка «Сегодня»"],
-      ["Ещё полезное", "В «Справке» — список вещей, Компостела, приложения, фразы и экстренные номера. В «Семье» — ссылка для близких. План хранится только в этом браузере, поэтому иногда делай «Копию данных» внизу плана.", "", "Это знакомство можно открыть снова в «Справке»"]],
+      ["Ещё полезное", "Список вещей — наверху «Подготовки». В «Справке» — Компостела, приложения, фразы и экстренные номера. В «Семье» — ссылка для близких. План хранится только в этом браузере, поэтому иногда делай «Копию данных» внизу плана.", "", "Это знакомство можно открыть снова в «Справке»"]],
     en: [["Build your own Camino", "Choose a route, a starting point and how far you walk a day. The app splits the days, and you change them as you like.", '<div class="demo row1"><span class="mojon"><span>16.4 km</span></span><span><b>Mondoñedo <span class="st">★</span></b><small>how far you walk that day if you sleep here</small></span></div>', "Route tab"],
       ["Tap a town", "You'll see all about it: things to do, food, beds, pharmacy and ATM. In the day split, use the “About” button.", '<div class="demo"><span><b class="tl">Mondoñedo</b> <span class="st">★</span><small>a star means it is worth your time</small></span></div>', "Works in the plan, the day and the day split"],
       ["Decide where to book", "Every night has a hint: whether you can just turn up or should decide ahead. Save your stay right in the plan.", '<div class="demo"><span class="badge g">No booking needed</span><span class="badge y">Arrive at opening</span><span class="badge w">Book ahead</span></div>', "Plan tab"],
       ["Once you set off", "Switch to walking mode at the top. Tap the circle at each town and the times ahead update. Weather, food nearby, spending and reminders are there too.", '<div class="demo row1"><span class="okdot"></span><span><b>Lourenzá</b><small>marked, keep walking</small></span></div>', "Today tab"],
-      ["Also useful", "The info tab covers the packing list, the Compostela, apps, phrases and emergency numbers. The family tab has a link for your loved ones. Your plan lives only in this browser, so back it up now and then at the bottom of the plan.", "", "Reopen this tour from the info tab"]] };
+      ["Also useful", "The packing list is at the top while you prepare. The info tab covers the Compostela, apps, phrases and emergency numbers. The family tab has a link for your loved ones. Your plan lives only in this browser, so back it up now and then at the bottom of the plan.", "", "Reopen this tour from the info tab"]] };
   function tour(n) {
     store.set("seen", 1); S.sheet = null; const a = TOUR[S.lang] || TOUR.ru, x = a[n], last = n === a.length - 1;
     openSheet(x[0], x[2] + "<p>" + esc(x[1]) + '</p><p class="small muted">' + esc(x[3]) + '</p><div class="dots" role="img" aria-label="' + (n + 1) + " / " + a.length + '">' + a.map((y, i) => "<i" + (i === n ? ' class="on"' : "") + "></i>").join("") + '</div><div class="row between">' + (n ? '<button type="button" class="btn" data-tour="' + (n - 1) + '">' + esc(t("back")) + "</button>" : '<button type="button" class="linkbtn" data-close="1">' + esc(t("tourSkip")) + "</button>") + (last ? '<button type="button" class="btn yellow" data-close="1">' + esc(t("tourEnd")) + "</button>" : '<button type="button" class="btn yellow" data-tour="' + (n + 1) + '">' + esc(t("next")) + "</button>") + "</div>");
