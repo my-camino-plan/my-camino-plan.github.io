@@ -172,6 +172,8 @@ button.card.packbtn { display: flex; flex-direction: row; justify-content: space
 .packbtn i { flex: none; width: 9px; height: 9px; margin-right: 6px; border: solid var(--blue); border-width: 2px 2px 0 0; transform: rotate(45deg); }
 .app > .linkbtn { grid-column: 2; justify-self: start; text-align: left; }
 .ptip + .ptip { margin-top: 14px; } .ptip p { margin: 2px 0 0; }
+.twarn { color: var(--warn); font-weight: 600; }
+#trip-form [hidden] { display: none; }
 .paceline { display: flex; align-items: center; gap: 8px; color: var(--warn); font-size: 0.78rem; font-weight: 600; padding: 6px 4px; }
 .paceline::before, .paceline::after { content: ""; flex: 1; border-top: 1px dashed currentColor; opacity: 0.5; }
 .dayhead .km { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
@@ -773,6 +775,7 @@ Object.assign(window.I18N.ru, {
   aboutTown: "Всё о городе: еда, ночлег, аптеки", aboutB: "О городе", aboutA: "О городе: {town}", starL: "стоит задержаться", tapTown: "Нажми на название любого города: чем заняться, где поесть и ночевать. ★ — здесь стоит задержаться.", tourSkip: "Пропустить", tourEnd: "Начать", tourOpen: "Как пользоваться приложением",
   aheadHint: "По плану этот день {date}. Отметки включатся в этот день. Идёшь его уже сейчас?", aheadT: "Этот день ещё впереди", aheadText: "{from} → {to} стоит в плане на {date}, поэтому отметить города пока нельзя. Если идёшь этот день сегодня, сдвинь план.", shiftBtn: "Иду этот день сегодня", shiftNote: "Сдвинутся даты всех дней. Города и записанный ночлег останутся, но брони на конкретные даты проверь отдельно.", shifted: "План сдвинут: этот день сегодня",
   tOther: "Контактов альберге у нас нет, но рядом есть другое жильё: открой варианты и позвони заранее.", bedsNoAlb: "Контактов альберге для этого места у нас нет, но рядом есть другое жильё.", bedsOther: "Другое жильё рядом", offRoute: "{km} км от города", i_hostel: "хостел или альберге", i_guest_house: "пансион", i_hotel: "гостиница", i_apartment: "апартаменты", i_chalet: "дом целиком",
+  trB: "До пути", trA: "После пути", trBText: "Билеты, ночлег и дни до старта, если приезжаешь заранее.", trAText: "Дни в Сантьяго или другом городе и дорога домой.", trAdd: "Добавить", trWhat: "Что это", trK: { flight: "Самолёт", train: "Поезд", bus: "Автобус", stay: "Ночлег", day: "День в городе" }, trN: "Откуда и куда, город или отель", trD: "Дата", trE: "Выезд (для ночлега)", trT: "Время", trX: "Номер рейса, адрес, заметка", trSafe: "Коды брони и паспорт сюда лучше не писать: эти записи видят близкие по ссылке.", trSave: "Сохранить", trEdit: "Изменить", trNeed: "Напиши, что это, и поставь дату", trEnd: "Дата выезда должна быть позже заезда", trLenB: "До старта: {n}", trLenA: "После финиша: {n}", trNoBed: "Пока без ночлега: {d}", trLateB: "дата позже старта, проверь", trEarlyA: "дата раньше финиша, проверь", trTo: "Как добраться: {town}", trSant: "Чем заняться в Сантьяго", trFin: "Фистерра на карте", trAir: "Аэропорт Сантьяго", trNow: "Дорога и дни вокруг пути", trOk: "Добавить билеты и дни до пути", trNoDate: "Поставь дату старта, и здесь появится, сколько дней до пути и после.",
   goT: "Дойти сюда", goMe: "Пешком от меня", goBus: "Автобус или поезд", goFrom: "Пешком из: {town}", goNight: "Автобус до ночлега: {town}", goNote: "Откроется Google Карты. Они ведут по дорогам, поэтому на месте держись жёлтых стрелок.", goKm: "{km} км от старта, до Сантьяго {left} км", credS0: "Креденсиал", credWrite: "сначала напиши им", credMail: "Контакты", credGo: "Где взять креденсиал", credNo: "В городе старта ({town}) подтверждённого места мы не нашли. Ближайшие по маршруту:", credAt: "Для старта: {town}", credOff: "официальный список", credGuide: "по путеводителям", credCheck: "Часы и адреса меняются: позвони или напиши заранее. Надёжнее получить креденсиал ещё до поездки.", credList: "Официальный список мест", credKm: "{km} км от старта", credBack: "{km} км до твоего старта", credPick: "Выбери маршрут, и здесь появятся адреса для твоего старта.",
   bookNear: "Booking рядом", bedsNear: "Поблизости по маршруту", nearAhead: "дальше на {km} км", nearBack: "раньше на {km} км", nearN: "адресов: {n}",
   okT: "Маршрут пока черновик", okText: "Проверь дни и ночёвки. Когда всё нравится, утверди. Поменять можно и потом.", okBtn: "Утвердить маршрут", okDone: "Маршрут утверждён", okSum: "{from} → {to}: {km} км, дней: {n}", okDates: "С {a} по {b}", okNoDate: "Дату старта можно поставить позже, во вкладке «Маршрут».", okNext: "Что дальше", okNights: "Посмотреть ночёвки", okFam: "Отправить близким", okPack: "Собрать вещи", okEdit: "Изменить маршрут",
@@ -797,6 +800,7 @@ Object.assign(window.I18N.en, {
   aboutTown: "All about the town: food, beds, pharmacy", aboutB: "About", aboutA: "About {town}", starL: "worth your time", tapTown: "Tap any town name for things to do, food and beds. ★ means it is worth your time.", tourSkip: "Skip", tourEnd: "Start", tourOpen: "How to use the app",
   aheadHint: "This day is planned for {date}. Marks switch on that day. Walking it already?", aheadT: "This day is still ahead", aheadText: "{from} → {to} is planned for {date}, so you can't mark towns yet. If you are walking it today, move the plan.", shiftBtn: "I'm walking this day today", shiftNote: "All dates in the plan move. Towns and saved stays remain, but check any bookings made for specific dates.", shifted: "Plan moved: this day is today",
   tOther: "We have no albergue contacts here, but there is other lodging nearby: see the options and call ahead.", bedsNoAlb: "We have no albergue contacts for this place, but there is other lodging nearby.", bedsOther: "Other lodging nearby", offRoute: "{km} km from town", i_hostel: "hostel or albergue", i_guest_house: "guesthouse", i_hotel: "hotel", i_apartment: "apartment", i_chalet: "whole house",
+  trB: "Before the walk", trA: "After the walk", trBText: "Tickets, stays and days before the start, if you arrive early.", trAText: "Days in Santiago or another city, and the way home.", trAdd: "Add", trWhat: "What is it", trK: { flight: "Flight", train: "Train", bus: "Bus", stay: "Stay", day: "Day in town" }, trN: "From and to, city or hotel", trD: "Date", trE: "Check-out (for a stay)", trT: "Time", trX: "Flight number, address, note", trSafe: "Better not to put booking codes or passport details here: your family sees these entries through the link.", trSave: "Save", trEdit: "Edit", trNeed: "Say what it is and set a date", trEnd: "Check-out must be after check-in", trLenB: "Before the start: {n}", trLenA: "After the finish: {n}", trNoBed: "No stay yet: {d}", trLateB: "date is after your start, check it", trEarlyA: "date is before your finish, check it", trTo: "How to get to {town}", trSant: "Things to do in Santiago", trFin: "Fisterra on the map", trAir: "Santiago airport", trNow: "Travel and days around the walk", trOk: "Add tickets and days before", trNoDate: "Set a start date to see how many days you have before and after.",
   goT: "Get here", goMe: "Walk from where I am", goBus: "Bus or train", goFrom: "Walk from: {town}", goNight: "Bus to my stay: {town}", goNote: "Opens Google Maps. It follows roads, so on the ground keep to the yellow arrows.", goKm: "{km} km from the start, {left} km to Santiago", credS0: "Credencial", credWrite: "write to them first", credMail: "Contacts", credGo: "Where to get the credencial", credNo: "We found no confirmed place in your starting town ({town}). Nearest on the route:", credAt: "For your start: {town}", credOff: "official list", credGuide: "from guidebooks", credCheck: "Hours and addresses change, so call or write ahead. Getting your credencial before the trip is safer.", credList: "Official list of places", credKm: "{km} km after your start", credBack: "{km} km before your start", credPick: "Choose a route and addresses for your start will appear here.",
   bookNear: "Booking nearby", bedsNear: "Nearby on the route", nearAhead: "{km} km further", nearBack: "{km} km earlier", nearN: "places: {n}",
   okT: "Your route is a draft", okText: "Check the days and nights. Confirm when you are happy with it. You can still change it later.", okBtn: "Confirm the route", okDone: "Route confirmed", okSum: "{from} → {to}: {km} km, days: {n}", okDates: "{a} to {b}", okNoDate: "You can set the start date later in the Route tab.", okNext: "What next", okNights: "See my nights", okFam: "Send to family", okPack: "Pack my bag", okEdit: "Change the route",
@@ -1060,7 +1064,7 @@ window.ROUTE_INFO = {
     plan: store.get("plan", null),
     apps: store.get("apps", {}),
     name: store.get("name", ""),
-    spend: store.get("spend", []), extra: store.get("extra", {}), info: null, cash: store.get("cash", 0), speed: store.get("speed", 4.2), mode: store.get("mode", null), vi: null, cats: store.get("cats", []), rem: store.get("rem", []), pack: store.get("pack", {}), eat: null,
+    spend: store.get("spend", []), extra: store.get("extra", {}), info: null, cash: store.get("cash", 0), speed: store.get("speed", 4.2), mode: store.get("mode", null), vi: null, cats: store.get("cats", []), rem: store.get("rem", []), trip: store.get("trip", []), tripE: null, pack: store.get("pack", {}), eat: null,
     family: null
   };
   const L = () => window.I18N[S.lang];
@@ -1373,6 +1377,40 @@ window.ROUTE_INFO = {
     return '<div class="card empty"><h2>' + esc(t("noPlan")) + '</h2><p class="muted">' + esc(t("noPlanText")) + '</p><div class="row" style="justify-content:center"><button type="button" class="btn primary" data-go="quiz">' + esc(t("takeQuiz")) + '</button><button type="button" class="btn" data-go="home">' + esc(t("pickMyself")) + "</button></div></div>";
   }
 
+  // ---------- до и после пути: билеты, ночлег, дни ----------
+  const TRK = ["flight", "train", "bus", "stay", "day"];
+  const tripOf = (w, a) => (a || S.trip).filter((x) => x && x.w === w).sort((x, y) => String((x.d || "") + (x.t || "99")).localeCompare(String((y.d || "") + (y.t || "99"))));
+  const tripWhen = (x) => fmtDate(x.d) + (x.e ? " – " + fmtDate(x.e) : "") + (x.t ? ", " + x.t : "");
+  function tripRow(x, edit, warn) {
+    const now = x.d <= todayIso() && (x.e || x.d) >= todayIso();
+    return '<div class="spot"><div><b>' + esc(x.n) + "</b>" + (now ? ' <span class="badge y">' + esc(t("today")) + "</span>" : "") + '<small class="muted">' + esc(t("trK." + (TRK.includes(x.k) ? x.k : "day")) + " · " + tripWhen(x)) + (x.x ? "<br>" + esc(x.x) : "") + (warn ? '<br><span class="twarn">' + esc(warn) + "</span>" : "") + '</small></div><div class="row">' + (x.k === "stay" ? '<a class="btn sm" target="_blank" rel="noopener" href="' + gPlace(x.n + (x.x ? ", " + x.x : "")) + '">' + esc(t("map")) + "</a>" : "") +
+      (edit ? '<button type="button" class="btn sm" data-tripe="' + esc(x.id) + '" aria-label="' + esc(t("trEdit") + ": " + x.n) + '">' + esc(t("trEdit")) + '</button><button type="button" class="btn sm ghost" data-tripdel="' + esc(x.id) + '" aria-label="' + esc(t("del") + ": " + x.n) + '">✕</button>' : "") + "</div></div>";
+  }
+  function tripForm(w, x) {
+    const D = daysOf(S.plan), d = x.d || (S.plan.date ? (w === "b" ? addDays(S.plan.date, -1) : D[D.length - 1].date) : ""), f = (l, h, id) => '<label class="field"' + (id ? ' id="' + id + '"' + (x.k === "stay" ? "" : " hidden") : "") + ">" + esc(t(l)) + h + "</label>";
+    return '<form id="trip-form" class="stack" data-w="' + w + '" data-id="' + esc(x.id || "") + '">' + f("trWhat", '<select id="tr-k">' + TRK.map((k) => '<option value="' + k + '"' + (x.k === k ? " selected" : "") + ">" + esc(t("trK." + k)) + "</option>").join("") + "</select>") + f("trN", '<input type="text" id="tr-n" maxlength="100" autocomplete="off" value="' + esc(x.n || "") + '">') +
+      '<div class="grid2">' + f("trD", '<input type="date" id="tr-d" value="' + esc(d) + '">') + f("trE", '<input type="date" id="tr-e" value="' + esc(x.e || "") + '">', "tr-ef") + f("trT", '<input type="time" id="tr-t" value="' + esc(x.t || "") + '">') + "</div>" + f("trX", '<input type="text" id="tr-x" maxlength="160" autocomplete="off" value="' + esc(x.x || "") + '">') + '<p class="small muted">' + esc(t("trSafe")) + '</p><div class="row"><button type="submit" class="btn primary">' + esc(t("trSave")) + '</button><button type="button" class="linkbtn" data-tripe="">' + esc(t("packCancel")) + "</button></div></form>";
+  }
+  function tripCard(w) {
+    const P = S.plan, D = daysOf(P), p = pts(P.route), L = tripOf(w), s0 = P.date ? D[0].date : "", e0 = P.date ? D[D.length - 1].date : "", b = w === "b"; let info = "";
+    if (P.date && L.length) {
+      // ночи между первой записью и стартом (или финишем и последней записью), на которые нет ночлега
+      const from = b ? L[0].d : addDays(e0, 1), to = b ? s0 : L.map((x) => x.e || x.d).sort().pop(), n = diffDays(b ? from : e0, to), miss = [];
+      for (let i = 0, q = from; q < to && i < 60; i++, q = addDays(q, 1)) if (!L.some((x) => x.k === "stay" && x.d <= q && (x.e || addDays(x.d, 1)) > q)) miss.push(q);
+      if (n > 0) info = '<p class="row"><span class="badge">' + esc(t(b ? "trLenB" : "trLenA", { n: n + " " + dw(n) })) + "</span></p>";
+      if (miss.length) info += '<p class="small twarn">' + esc(t("trNoBed", { d: miss.slice(0, 4).map(fmtDate).join(", ") + (miss.length > 4 ? " …" : "") })) + "</p>";
+    } else if (!P.date) info = '<p class="small muted">' + esc(t("trNoDate")) + "</p>";
+    const ln = (h, l) => '<a class="btn sm" target="_blank" rel="noopener" href="' + h + '">' + esc(l) + "</a>";
+    return '<section class="card" id="trip-' + w + '"><h2>' + esc(t(b ? "trB" : "trA")) + '</h2><p class="small muted">' + esc(t(b ? "trBText" : "trAText")) + "</p>" + info +
+      L.map((x) => (S.tripE === String(x.id) ? tripForm(w, x) : tripRow(x, true, s0 && b && x.d > s0 ? t("trLateB") : s0 && !b && x.d < e0 ? t("trEarlyA") : ""))).join("") +
+      (S.tripE === "new-" + w ? tripForm(w, { k: b ? "flight" : "stay" }) : '<button type="button" class="btn' + (L.length ? " sm" : "") + '" data-tripe="new-' + w + '">+ ' + esc(t("trAdd")) + "</button>") +
+      '<div class="row">' + (b ? ln(gDir("transit", "", ll(p[P.start])), t("trTo", { town: short(p[P.start]) })) : '<button type="button" class="btn sm" data-town="' + (p.length - 1) + '" data-sec="do">' + esc(t("trSant")) + "</button>" + ln(gPlace("Cabo Fisterra"), t("trFin")) + ln(gPlace("Aeropuerto de Santiago Rosalía de Castro"), t("trAir")) + ln("https://www.renfe.com/", "Renfe") + ln("https://www.alsa.com/", "ALSA")) + "</div></section>";
+  }
+  // в «Сегодня»: что из этого сейчас или скоро
+  function tripNow(ph) {
+    const tdy = todayIso(), lim = ph === "during" ? addDays(tdy, 2) : "9", L = tripOf("b").concat(tripOf("a")).filter((x) => (x.e || x.d) >= tdy && x.d <= lim).slice(0, 4);
+    return L.length ? '<div class="card"><h2>' + esc(t("trNow")) + "</h2>" + L.map((x) => tripRow(x)).join("") + "</div>" : "";
+  }
   function planView() {
     const P = S.plan;
     if (!P || !pts(P.route).length) return top() + packCard() + emptyPlan();
@@ -1386,7 +1424,7 @@ window.ROUTE_INFO = {
         ((P.rest || {})[d.b] ? '<div class="card row between"><b>' + esc(t("restDay")) + ": " + esc(short(d.to)) + '</b><button type="button" class="linkbtn" data-rest="' + d.b + '">' + esc(t("restDel")) + "</button></div>" : "");
     }).join("");
     return top() + packCard() + '<div class="row between"><h1>' + esc(t("planTitle")) + '</h1><button type="button" class="btn sm" data-go="builder">' + esc(t("tabRoute")) + "</button></div>" +
-      '<p class="muted">' + esc(routeName(P.route)) + " · " + esc(nm(pts(P.route)[P.start])) + " → " + esc(nm(pts(P.route)[pts(P.route).length - 1])) + "</p>" + cancelAlerts() + '<p><span class="badge">' + esc(t("booked", { n: days.filter((d) => d.stay.h || d.stay.a).length, t: days.length })) + "</span></p>" + '<p class="small muted">' + esc(t("tapTown")) + "</p>" + okCard() + bedsPlan(days) + remAll() + cards + backupCard() +
+      '<p class="muted">' + esc(routeName(P.route)) + " · " + esc(nm(pts(P.route)[P.start])) + " → " + esc(nm(pts(P.route)[pts(P.route).length - 1])) + "</p>" + cancelAlerts() + '<p><span class="badge">' + esc(t("booked", { n: days.filter((d) => d.stay.h || d.stay.a).length, t: days.length })) + "</span></p>" + '<p class="small muted">' + esc(t("tapTown")) + "</p>" + okCard() + bedsPlan(days) + remAll() + tripCard("b") + cards + tripCard("a") + backupCard() +
       '<p class="small muted">' + esc(t("emergency")) + "</p>";
   }
 
@@ -1457,7 +1495,7 @@ window.ROUTE_INFO = {
   const okCard = () => (isOk() ? '<p><span class="badge g">✓ ' + esc(t("okDone")) + "</span></p>" : mode() === "walk" ? "" : '<div class="card"><h3>' + esc(t("okT")) + '</h3><p class="small muted">' + esc(t("okText")) + '</p><button type="button" class="btn yellow" data-act="okroute">' + esc(t("okBtn")) + "</button></div>");
   function okSheet() {
     const P = S.plan, p = pts(P.route), D = daysOf(P), b = (at, k, c) => '<button type="button" class="btn' + (c || "") + '" ' + at + ">" + esc(t(k)) + "</button>";
-    openSheet(t("okDone"), "<p><b>" + esc(t("okSum", { from: short(p[P.start]), to: short(p[p.length - 1]), km: fmtKm0(p[p.length - 1].km - p[P.start].km), n: D.length })) + '</b></p><p class="small muted">' + esc(P.date ? t("okDates", { a: fmtDate(D[0].date), b: fmtDate(D[D.length - 1].date) }) : t("okNoDate")) + "</p><h3>" + esc(t("okNext")) + '</h3><div class="stack">' + b('data-close="1"', "okNights", " yellow") + b('data-cred="1"', "credGo") + b('data-okgo="pack"', "okPack") + b('data-okgo="family"', "okFam") + "</div>");
+    openSheet(t("okDone"), "<p><b>" + esc(t("okSum", { from: short(p[P.start]), to: short(p[p.length - 1]), km: fmtKm0(p[p.length - 1].km - p[P.start].km), n: D.length })) + '</b></p><p class="small muted">' + esc(P.date ? t("okDates", { a: fmtDate(D[0].date), b: fmtDate(D[D.length - 1].date) }) : t("okNoDate")) + "</p><h3>" + esc(t("okNext")) + '</h3><div class="stack">' + b('data-close="1"', "okNights", " yellow") + b('data-cred="1"', "credGo") + b('data-okgo="trip"', "trOk") + b('data-okgo="pack"', "okPack") + b('data-okgo="family"', "okFam") + "</div>");
   }
   function appsView() {
     const L = S.lang, sec = (id, a, b, body) => '<details class="card book info" data-sec="' + id + '"' + (S.info === id ? " open" : "") + "><summary>" + esc(a) + '<small class="muted">' + esc(b) + '</small></summary><div class="stack in">' + body + "</div></details>";
@@ -1492,6 +1530,7 @@ window.ROUTE_INFO = {
     const P = S.plan, p = pts(P.route), days = daysOf(P);
     const pt = (x) => [x.en, x.ru, Math.round(x.km * 10) / 10, x.lat, x.lon];
     return { v: 1, n: S.name || "", r: P.route, rn: tr(DATA[P.route].name), d: P.date || "", s: pt(p[P.start]),
+      ...(S.trip.length ? { tr: S.trip.map((x) => ({ w: x.w, k: x.k, n: x.n, d: x.d, e: x.e || undefined, t: x.t || undefined, x: x.x || undefined })) } : {}),
       days: days.map((d) => { const st = d.stay; const o = { to: pt(d.to) }; if (st.h) o.h = st.h; if (st.a) o.a = st.a; if (st.p) o.p = st.p; if (st.t) o.t = st.t; if ((P.rest || {})[d.b]) o.r = 1; return o; }) };
   }
   const baseUrl = () => window.PUBLIC_URL || location.href.split("#")[0];
@@ -1530,6 +1569,7 @@ window.ROUTE_INFO = {
     else if (F.d && tdy < rows[rows.length - 1].date) head = '<div class="card"><p class="status big">' + esc(t("famRest", { town: n(rows[rows.findIndex((r) => r.date > tdy) - 1].to) })) + "</p></div>";
     else if (F.d) head = '<div class="card"><p class="status big">' + esc(t("famDone")) + "</p></div>";
     else head = "";
+    const famTrip = (w, h) => { const a = tripOf(w, Array.isArray(F.tr) ? F.tr : []); return a.length ? '<section class="card"><h2>' + esc(t(h)) + "</h2>" + a.map((x) => tripRow(x)).join("") + "</section>" : ""; };
     function dayBlock(r, big) {
       const km = r.to[2] - r.from[2];
       return '<article class="card day' + (big ? " today" : "") + '"><div class="head"><div class="stack" style="gap:2px;min-width:0"><span class="eyebrow">' + esc(t("day")) + " " + (r.k + 1) + (r.date ? " · " + esc(fmtDate(r.date)) : "") + (big ? ' <span class="badge y">' + esc(t("famToday")) + "</span>" : "") + "</span>" +
@@ -1539,7 +1579,7 @@ window.ROUTE_INFO = {
         '<div class="row"><a class="btn sm" target="_blank" rel="noopener" href="' + gPlace(r.a || r.to[3] + "," + r.to[4]) + '">' + esc(t("stay")) + "</a></div></article>";
     }
     return top() + '<span class="eyebrow">Camino Planner</span><h1>' + esc(t("famHead", { name: F.n || "—" })) + '</h1><p class="muted">' + esc(t("famRoute", { route: DATA[F.r] ? routeName(F.r) : F.rn, from: n(F.s) })) + "</p>" + head +
-      "<h2>" + esc(t("famAll")) + "</h2>" + rows.map((r) => dayBlock(r, false)).join("") +
+      famTrip("b", "trB") + "<h2>" + esc(t("famAll")) + "</h2>" + rows.map((r) => dayBlock(r, false)).join("") + famTrip("a", "trA") +
       '<p class="small muted">' + esc(t("emergency")) + '</p><button type="button" class="btn" data-act="own">' + esc(t("makeOwn")) + "</button>";
   }
 
@@ -1644,11 +1684,12 @@ window.ROUTE_INFO = {
     const P = S.plan; if (!P || !pts(P.route).length) return top() + emptyPlan();
     const w = where(), days = w.days;
     if (w.ph === "nodate") return top() + '<div class="card"><h2>' + esc(t("noDate")) + '</h2><p class="muted">' + esc(t("noDateText")) + '</p><label class="field">' + esc(t("startDate")) + '<input type="date" id="b-date"></label><button type="button" class="btn yellow" data-act="startnow">' + esc(t("walkToday")) + "</button></div>";
-    if (w.ph === "after" && S.vi == null) return top() + '<section class="hero">' + SHELL + "<h1>" + esc(t("doneTitle")) + "</h1><p>" + esc(t("doneText", { km: fmtKm0(days.reduce((s, d) => s + d.km, 0)) })) + "</p>" + (S.spend.length ? "<p>" + esc(t("doneSpent", { s: eur(sum(S.spend)) })) + "</p>" : "") + '<div class="row"><button type="button" class="btn primary" data-vi="0">' + esc(t("seeDays")) + "</button></div></section>";
+    if (w.ph === "after" && S.vi == null) return top() + '<section class="hero">' + SHELL + "<h1>" + esc(t("doneTitle")) + "</h1><p>" + esc(t("doneText", { km: fmtKm0(days.reduce((s, d) => s + d.km, 0)) })) + "</p>" + (S.spend.length ? "<p>" + esc(t("doneSpent", { s: eur(sum(S.spend)) })) + "</p>" : "") + '<div class="row"><button type="button" class="btn primary" data-vi="0">' + esc(t("seeDays")) + "</button></div></section>" + tripNow("after");
     const d = viewDay(), k = d.n - 1, T = timesFor(d), live = w.ph === "during" && !w.rest && k === w.i, p = pts(P.route), log = T.log;
     const done = T.pos === d.a ? 0 : p[T.pos].km - d.from.km, all = p[p.length - 1].km - p[P.start].km, gone = d.from.km - p[P.start].km + done;
     let h = top() + cancelAlerts();
     if (w.ph === "before") h += '<p class="footnote small">' + esc(t("beforeN", { n: w.n + " " + dw(w.n) })) + "</p>";
+    if (S.vi == null) h += tripNow(w.ph);
     if (w.rest && S.vi == null) h += '<div class="card"><h2>' + esc(t("restDay")) + "</h2><p>" + esc(t("restText", { town: short(days[w.i].to) })) + "</p></div>";
     h += '<section class="hero now"><div class="row between"><span class="badge y">' + esc(t("dayOf", { n: d.n, t: days.length })) + "</span><span>" + esc(fmtDate(d.date)) + "</span></div><div><p>" + esc(short(d.from)) + " →</p><h1>" + esc(short(d.to)) + '</h1></div><div class="nums"><div><b>' + fmtKm(d.km) + "</b>" + esc(t("km")) + "</div><div><b>" + hm(T.start) + "</b>" + esc(t(log.s != null ? "left2" : "leave")) + "</div><div><b>" + (log.e != null ? "" : "≈ ") + hm(T.arrive) + "</b>" + esc(t("arrive")) + '</div></div><div class="bar"><i style="width:' + Math.min(100, (gone / all) * 100).toFixed(1) + '%"></i></div><p class="small">' + fmtKm0(all - gone) + " " + esc(t("km") + " " + t("left")) + "</p></section>";
     h += '<div class="row between"><button type="button" class="btn sm" data-vi="' + (k - 1) + '"' + (k ? "" : " disabled") + ' aria-label="' + esc(t("back")) + '">‹</button>' + (S.vi != null && w.ph !== "after" ? '<button type="button" class="linkbtn" data-vi="now">' + esc(t("today")) + "</button>" : "<span></span>") + '<button type="button" class="btn sm" data-vi="' + (k + 1) + '"' + (k < days.length - 1 ? "" : " disabled") + ' aria-label="' + esc(t("next")) + '">›</button></div>';
@@ -1867,12 +1908,12 @@ window.ROUTE_INFO = {
   }
 
   // ---------- копия данных ----------
-  const KEYS = ["plan", "apps", "name", "spend", "cash", "speed", "cats", "rem", "extra", "pack"];
+  const KEYS = ["plan", "apps", "name", "spend", "cash", "speed", "cats", "rem", "extra", "pack", "trip"];
   const dump = () => JSON.stringify(Object.assign({ app: "camino-planner", v: 1 }, Object.fromEntries(KEYS.map((k) => [k, S[k]]))));
   function restore(text) {
     try {
       const o = JSON.parse(text), P = o.plan;
-      if (o.app !== "camino-planner" || (P && (!pts(P.route).length || !Array.isArray(P.stops) || !pts(P.route)[P.start])) || ["spend", "cats", "rem"].some((k) => o[k] && !Array.isArray(o[k])) || ["extra", "pack"].some((k) => o[k] && (typeof o[k] !== "object" || Array.isArray(o[k]))) || ["own", "hide"].some((k) => o.pack && o.pack[k] && !Array.isArray(o.pack[k]))) throw 0;
+      if (o.app !== "camino-planner" || (P && (!pts(P.route).length || !Array.isArray(P.stops) || !pts(P.route)[P.start])) || ["spend", "cats", "rem", "trip"].some((k) => o[k] && !Array.isArray(o[k])) || ["extra", "pack"].some((k) => o[k] && (typeof o[k] !== "object" || Array.isArray(o[k]))) || ["own", "hide"].some((k) => o.pack && o.pack[k] && !Array.isArray(o.pack[k]))) throw 0;
       KEYS.forEach((k) => { if (o[k] !== undefined) { S[k] = o[k]; store.set(k, o[k]); } });
       S.vi = null; render(); toast(t("restoreOk"));
     } catch (e) { toast(t("restoreBad")); }
@@ -1929,6 +1970,9 @@ window.ROUTE_INFO = {
     if (ds.packadd != null) { S.packG = ds.packadd; keep(); const x = $("#pack-x"); if (x) x.focus(); return; }
     if (ds.packtab) { S.packTab = ds.packtab; render(); return; }
     if (ds.cred) { openSheet(t("credGo"), credHtml()); return; }
+    if (ds.tripe != null) { S.tripE = ds.tripe || null; keep(); const x = $("#tr-n"); if (x) { x.closest("form").scrollIntoView({ block: "center" }); if (!x.value) x.focus({ preventScroll: true }); } return; }
+    if (ds.tripdel) { const old = S.trip; S.trip = old.filter((x) => String(x.id) !== ds.tripdel); store.set("trip", S.trip); keep(); toast(t("deleted"), () => { S.trip = old; store.set("trip", old); }); return; }
+    if (ds.okgo === "trip") { closeModal(); go("plan"); $("#trip-b").scrollIntoView(); return; }
     if (ds.okgo) { closeModal(); go(ds.okgo); return; }
     if (ds.act === "okroute") { S.plan.ok = okSig(); savePlan(); go("plan"); okSheet(); return; }
     if (ds.packdel) { const old = S.pack, id = ds.packdel, own = old.own || []; packSave(own.some((x) => x.id === id) ? { own: own.filter((x) => x.id !== id) } : { hide: (old.hide || []).concat(id) }); S.info = "pack"; keep(); toast(t("deleted"), () => { S.pack = old; store.set("pack", old); S.info = "pack"; }); return; }
@@ -1985,6 +2029,7 @@ window.ROUTE_INFO = {
   document.addEventListener("click", (e) => { if (e.target.id === "modal") closeModal(); });
   document.addEventListener("change", (e) => {
     const el = e.target, P = S.plan;
+    if (el.id === "tr-k") { $("#tr-ef").hidden = el.value !== "stay"; return; }
     if (el.id === "b-route") { newPlan(el.value, startsOf(el.value)[0] || 0); render(); return; }
     if (el.id === "b-start") { P.start = +el.value; P.stops = P.manual ? P.stops.filter((x) => x > P.start) : autoSplit(P.route, P.start, P.pace); savePlan(); render(); return; }
     if (el.id === "b-pace") { P.pace = +el.value; if (!P.manual) P.stops = autoSplit(P.route, P.start, P.pace); savePlan(); render(); return; }
@@ -2013,6 +2058,11 @@ window.ROUTE_INFO = {
       store.set("spend", S.spend); keep(); toast(t("saved")); return;
     }
     if (f.id === "pack-form") { e.preventDefault(); const n = f.querySelector("#pack-x").value.trim(); if (!n) return; packSave({ own: (S.pack.own || []).concat({ id: "o" + Date.now(), n, g: S.packG }) }); S.packG = ""; keep(); toast(t("saved")); return; }
+    if (f.id === "trip-form") {
+      e.preventDefault(); const v = (i) => f.querySelector("#tr-" + i).value.trim(), k = v("k"), o = { id: f.dataset.id ? S.trip.find((x) => String(x.id) === f.dataset.id).id : Date.now(), w: f.dataset.w, k, n: v("n"), d: v("d"), t: v("t"), x: v("x"), e: k === "stay" ? v("e") : "" };
+      if (!o.n || !o.d) { toast(t("trNeed")); return; } if (o.e && o.e <= o.d) { toast(t("trEnd")); return; }
+      S.trip = S.trip.filter((x) => x.id !== o.id).concat(o); store.set("trip", S.trip); S.tripE = null; keep(); toast(t("saved")); return;
+    }
     if (f.id === "rem-form") { e.preventDefault(); const x = f.querySelector("#rem-x").value.trim(); if (!x) return; S.rem = S.rem.concat({ id: Date.now(), x, d: f.querySelector("#rem-d").value, done: false }); store.set("rem", S.rem); keep(); toast(t("saved")); return; }
     if (f.id === "cat-form") {
       e.preventDefault(); const n = $("#cat-n").value.trim(); if (!n) return;
@@ -2032,14 +2082,14 @@ window.ROUTE_INFO = {
   const TOUR = {
     ru: [["Собери свой путь", "Выбери маршрут, откуда идёшь и сколько километров в день. Приложение разложит дни, ты поменяешь их под себя и утвердишь маршрут.", '<div class="demo row1"><span class="mojon"><span>16,4 км</span></span><span><b>Мондоньедо <span class="st">★</span></b><small>столько пройдёшь за день, если заночуешь здесь</small></span></div>', "Вкладка «Маршрут»"],
       ["Нажми на город", "Откроется всё о нём: чем заняться, где поесть, где ночевать, аптека и банкомат. В разбивке по дням для этого есть кнопка «О городе».", '<div class="demo"><span><b class="tl">Мондоньедо</b> <span class="st">★</span><small>звёздочка: здесь стоит задержаться</small></span></div>', "Работает в плане, в дне и в разбивке"],
-      ["Реши, где бронировать", "У каждой ночи есть подсказка: можно ли прийти без брони или лучше решить заранее. Ночлег можно записать прямо в план.", '<div class="demo"><span class="badge g">Можно без брони</span><span class="badge y">Приходи к открытию</span><span class="badge w">Забронируй заранее</span></div>', "Вкладка «План»"],
+      ["Реши, где бронировать", "У каждой ночи есть подсказка: можно ли прийти без брони или лучше решить заранее. Ночлег можно записать прямо в план. Там же билеты и дни до и после пути.", '<div class="demo"><span class="badge g">Можно без брони</span><span class="badge y">Приходи к открытию</span><span class="badge w">Забронируй заранее</span></div>', "Вкладка «План»"],
       ["Когда выйдешь в путь", "Включи наверху «В пути». Отмечай города кружком, и время дальше пересчитается. Там же погода, еда рядом, траты и «Важно не забыть».", '<div class="demo row1"><span class="okdot"></span><span><b>Лоуренса</b><small>отмечено, идём дальше</small></span></div>', "Вкладка «Сегодня»"],
       ["Записывай траты", "Сумма, категория, картой или наличными. Видно, сколько ушло за сегодня и в среднем за день, и сколько осталось наличных. Категории можно добавлять свои.", '<div class="demo row1"><span class="mojon"><span>12 €</span></span><span><b>Еда</b><small>сегодня, наличными</small></span></div>', "Вкладка «Траты», появляется в режиме «В пути»"],
       ["Близкие знают, где ты", "Отправь семье ссылку с планом: города, даты и ночлег. Им ничего не нужно устанавливать. А сообщение «Выхожу» или «На месте» уходит в WhatsApp или Telegram в пару нажатий.", '<div class="demo"><span class="badge g">На месте</span><small>Поменялся план? Отправь ссылку заново: сама она не обновляется</small></div>', "Вкладка «Семья»"],
       ["Ещё полезное", "Кнопка «Что взять с собой» — наверху «Подготовки», там же советы по сборам. В «Справке» — Компостела, креденсиал, приложения, фразы и экстренные номера. План хранится только в этом браузере, поэтому иногда делай «Копию данных» внизу плана.", "", "Это знакомство можно открыть снова в «Справке»"]],
     en: [["Build your own Camino", "Choose a route, a starting point and how far you walk a day. The app splits the days, you adjust them and confirm the route.", '<div class="demo row1"><span class="mojon"><span>16.4 km</span></span><span><b>Mondoñedo <span class="st">★</span></b><small>how far you walk that day if you sleep here</small></span></div>', "Route tab"],
       ["Tap a town", "You'll see all about it: things to do, food, beds, pharmacy and ATM. In the day split, use the “About” button.", '<div class="demo"><span><b class="tl">Mondoñedo</b> <span class="st">★</span><small>a star means it is worth your time</small></span></div>', "Works in the plan, the day and the day split"],
-      ["Decide where to book", "Every night has a hint: whether you can just turn up or should decide ahead. Save your stay right in the plan.", '<div class="demo"><span class="badge g">No booking needed</span><span class="badge y">Arrive at opening</span><span class="badge w">Book ahead</span></div>', "Plan tab"],
+      ["Decide where to book", "Every night has a hint: whether you can just turn up or should decide ahead. Save your stay right in the plan. Tickets and days before and after the walk go there too.", '<div class="demo"><span class="badge g">No booking needed</span><span class="badge y">Arrive at opening</span><span class="badge w">Book ahead</span></div>', "Plan tab"],
       ["Once you set off", "Switch to walking mode at the top. Tap the circle at each town and the times ahead update. Weather, food nearby, spending and reminders are there too.", '<div class="demo row1"><span class="okdot"></span><span><b>Lourenzá</b><small>marked, keep walking</small></span></div>', "Today tab"],
       ["Track your spending", "Amount, category, card or cash. See what you spent today, your daily average and how much cash is left. You can add your own categories.", '<div class="demo row1"><span class="mojon"><span>€12</span></span><span><b>Food</b><small>today, cash</small></span></div>', "Spending tab, shown in walking mode"],
       ["Family knows where you are", "Send them a link with your plan: towns, dates and stays. They don't need to install anything. A “Leaving” or “Arrived” message goes to WhatsApp or Telegram in a couple of taps.", '<div class="demo"><span class="badge g">Arrived</span><small>Plan changed? Send the link again: it does not update by itself</small></div>', "Family tab"],
